@@ -13,7 +13,7 @@ public class MailService {
         this.mailSender = mailSender;
     }
 
-    public void SendOrderConfirmationMail(String to, String username, String orderDetails) {
+    public void sendOrderConfirmationMail(String to, String username, String orderDetails) {
         SimpleMailMessage msg = new SimpleMailMessage();
         msg.setTo(to);
         msg.setSubject("Orderbekräftelse");
