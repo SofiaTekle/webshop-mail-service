@@ -21,11 +21,19 @@ public class MailService {
         mailSender.send(msg);
     }
 
-    public void sendUserData(String to, String userData) {
+    public void sendUserDataMail(String to, String userData) {
         SimpleMailMessage msg = new SimpleMailMessage();
         msg.setTo(to);
         msg.setSubject("Dina uppgifter");
         msg.setText(userData);
+        mailSender.send(msg);
+    }
+
+    public void sendOttMail(String to, String ottLink) {
+        SimpleMailMessage msg = new SimpleMailMessage();
+        msg.setTo(to);
+        msg.setSubject("One Time Token - Login Link");
+        msg.setText("Klicka på denna länk för att logga in:\n\n" + ottLink);
         mailSender.send(msg);
     }
 
